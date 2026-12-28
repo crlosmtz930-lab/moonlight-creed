@@ -199,5 +199,18 @@
         <item>center</item>
         <item>right</item>
     </string-array>
-
+<string-array name="theme_color_names">
+        <item>Azul (Clásico)</item>
+        <item>Morado</item>
+        <item>Verde</item>
+        <item>Rojo</item>
+        <item>AMOLED (Negro puro)</item>
+    </string-array>
+    <string-array name="theme_color_values">
+        <item>blue</item>
+        <item>purple</item>
+        <item>green</item>
+        <item>red</item>
+        <item>amoled</item>
+    </string-array>
 </resources>
