@@ -1,22 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--
-        Base application theme, dependent on API level. This theme is replaced
-        by AppBaseTheme from res/values-vXX/styles.xml on newer devices.
-
-    -->
     <style name="AppBaseTheme" parent="Theme.MaterialComponents.NoActionBar">
-        <!--
-            Theme customizations available in newer API levels can go in
-            res/values-vXX/styles.xml, while customizations related to
-            backward-compatibility can go here.
-        -->
     </style>
 
-    <!-- Application theme. -->
     <style name="AppTheme" parent="AppBaseTheme">
-        <!-- All customizations that are NOT specific to a particular API-level can go here. -->
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:statusBarColor">#1A1A1A</item>
@@ -26,22 +14,17 @@
     </style>
 
     <style name="StreamBaseTheme" parent="AppBaseTheme">
-        <!-- Transparent streaming background to avoid extra overdraw -->
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
-    <!-- Stream activity theme -->
     <style name="StreamTheme" parent="StreamBaseTheme">
-        <!-- All customizations that are NOT specific to a particular API-level can go here. -->
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
-        <!-- Added for API 34+ where ImageButton requires these color attrs to inflate -->
         <item name="android:colorControlNormal">@android:color/white</item>
         <item name="android:colorControlHighlight">@android:color/white</item>
         <item name="android:colorAccent">@android:color/white</item>
         <item name="android:colorControlActivated">@android:color/white</item>
         <item name="android:colorButtonNormal">@android:color/white</item>
-        <!-- Duplicate non-prefixed color attributes for AppCompat widgets -->
         <item name="colorControlNormal">@android:color/white</item>
         <item name="colorControlHighlight">@android:color/white</item>
         <item name="colorAccent">@android:color/white</item>
@@ -54,6 +37,36 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:colorBackground">@android:color/transparent</item>
         <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <!-- Variantes de color para el selector de tema en Ajustes -->
+    <style name="SettingsTheme.Blue" parent="SettingsTheme">
+        <item name="colorAccent">#4A90E2</item>
+        <item name="android:colorAccent">#4A90E2</item>
+    </style>
+
+    <style name="SettingsTheme.Purple" parent="SettingsTheme">
+        <item name="colorAccent">#A855F7</item>
+        <item name="android:colorAccent">#A855F7</item>
+    </style>
+
+    <style name="SettingsTheme.Green" parent="SettingsTheme">
+        <item name="colorAccent">#22C55E</item>
+        <item name="android:colorAccent">#22C55E</item>
+    </style>
+
+    <style name="SettingsTheme.Red" parent="SettingsTheme">
+        <item name="colorAccent">#EF4444</item>
+        <item name="android:colorAccent">#EF4444</item>
+    </style>
+
+    <style name="SettingsTheme.Amoled" parent="SettingsTheme">
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="colorAccent">#38BDF8</item>
+        <item name="android:colorAccent">#38BDF8</item>
     </style>
 
     <style name="ExternalDisplayControllerTheme" parent="AppTheme">
