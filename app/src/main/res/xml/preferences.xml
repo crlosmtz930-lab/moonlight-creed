@@ -597,6 +597,15 @@
         android:layout="@layout/pref_category_modern"
         app:initialExpandedChildrenCount="3"
         app:iconSpaceReserved="false">
+        <ListPreference
+            android:defaultValue="blue"
+            android:entries="@array/theme_color_names"
+            android:entryValues="@array/theme_color_values"
+            android:key="list_theme_color"
+            android:layout="@layout/pref_item_card"
+            android:summary="Cambia el color de acento o usa fondo negro puro AMOLED en los ajustes."
+            android:title="Color del tema"
+            app:iconSpaceReserved="false" />
         <CheckBoxPreference
             android:defaultValue="false"
             android:key="checkbox_resume_without_confirm"
