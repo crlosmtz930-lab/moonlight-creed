@@ -992,6 +992,30 @@ public class StreamSettings extends AppCompatActivity {
                     }
                 });
             }
+
+            // Acordeón real: expandir y contraer cada categoría al tocar su título
+            for (int i = 0; i < screen.getPreferenceCount(); i++) {
+                Preference p = screen.getPreference(i);
+                if (p instanceof PreferenceCategory) {
+                    final PreferenceCategory cat = (PreferenceCategory) p;
+                    final String baseTitle = cat.getTitle() != null ? cat.getTitle().toString() : "";
+                    final boolean[] expanded = {false};
+
+                    for (int j = 0; j < cat.getPreferenceCount(); j++) {
+                        cat.getPreference(j).setVisible(false);
+                    }
+                    cat.setTitle(baseTitle + "  ▾");
+
+                    cat.setOnPreferenceClickListener(preference -> {
+                        expanded[0] = !expanded[0];
+                        for (int j = 0; j < cat.getPreferenceCount(); j++) {
+                            cat.getPreference(j).setVisible(expanded[0]);
+                        }
+                        cat.setTitle(baseTitle + (expanded[0] ? "  ▴" : "  ▾"));
+                        return true;
+                    });
+                }
+            }
         }
 
         private void removeEntryFromListAndSetValue(String resolutionPrefString, String entryToRemove, String nextDefault) {
