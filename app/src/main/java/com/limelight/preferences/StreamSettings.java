@@ -90,7 +90,25 @@ public class StreamSettings extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-//        setTheme(R.style.AppTheme);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String themeColor = prefs.getString("list_theme_color", "blue");
+        switch (themeColor) {
+            case "purple":
+                setTheme(R.style.SettingsTheme_Purple);
+                break;
+            case "green":
+                setTheme(R.style.SettingsTheme_Green);
+                break;
+            case "red":
+                setTheme(R.style.SettingsTheme_Red);
+                break;
+            case "amoled":
+                setTheme(R.style.SettingsTheme_Amoled);
+                break;
+            default:
+                setTheme(R.style.SettingsTheme_Blue);
+                break;
+        }
         super.onCreate(savedInstanceState);
 
         previousPrefs = PreferenceConfiguration.readPreferences(this);
@@ -956,6 +974,24 @@ public class StreamSettings extends AppCompatActivity {
                     }
                 });
             }
+
+            Preference themePref = findPreference("list_theme_color");
+            if (themePref != null) {
+                themePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue) {
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (getActivity() != null) {
+                                    getActivity().recreate();
+                                }
+                            }
+                        }, 150);
+                        return true;
+                    }
+                });
+            }
         }
 
         private void removeEntryFromListAndSetValue(String resolutionPrefString, String entryToRemove, String nextDefault) {
@@ -1084,4 +1120,3 @@ public class StreamSettings extends AppCompatActivity {
         }
     }
 }
-
