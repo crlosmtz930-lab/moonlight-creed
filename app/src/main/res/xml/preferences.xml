@@ -606,6 +606,17 @@
             android:summary="Cambia el color de acento o usa fondo negro puro AMOLED en los ajustes."
             android:title="Color del tema"
             app:iconSpaceReserved="false" />
+        <Preference
+            android:key="pick_settings_wallpaper"
+            android:title="Elegir fondo de pantalla"
+            android:summary="Selecciona una imagen de tu galería para el menú de ajustes"
+            android:layout="@layout/pref_item_card" />
+
+        <Preference
+            android:key="clear_settings_wallpaper"
+            android:title="Quitar fondo de pantalla"
+            android:summary="Volver al color sólido del tema actual"
+            android:layout="@layout/pref_item_card" />
         <CheckBoxPreference
             android:defaultValue="false"
             android:key="checkbox_resume_without_confirm"
