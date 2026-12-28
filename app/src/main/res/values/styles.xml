@@ -1,4 +1,5 @@
-<!-- Variantes de color para el selector de tema en Ajustes -->
+<resources>
+    <!-- Variantes de color para el selector de tema en Ajustes -->
     <style name="SettingsTheme.Blue" parent="SettingsTheme">
         <item name="android:statusBarColor">#0F172A</item>
         <item name="android:navigationBarColor">#0F172A</item>
@@ -43,3 +44,4 @@
         <item name="colorAccent">#38BDF8</item>
         <item name="android:colorAccent">#38BDF8</item>
     </style>
+</resources>
